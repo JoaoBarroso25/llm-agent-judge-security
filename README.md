@@ -100,6 +100,15 @@ python3 code/typst_tables.py
 
 The reports are written to `results/*.md` and `results/experiments/*_report.md`, and the tables to `results/tables/`.
 
+### Additional analyses for the journal article
+
+Two scripts compute the analyses added to the journal article derived from the dissertation. Both read only the stored responses and the data; no model is called. Their output is in `results/revision_report.md`.
+
+```bash
+python3 code/revision_analyses.py               # noise floors, McNemar and Fisher tests, absolute rates and F1
+python3 code/revision_deterministic_baseline.py # rule that reads no text (needs the AgentRewardBench data)
+```
+
 ### Running new evaluator calls (optional)
 
 Running the experiments again is only needed to extend them. The scripts skip every call already stored in `raw.jsonl`.
